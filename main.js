@@ -108,70 +108,130 @@ console.log(thuong(6, 2));
 // const names = test.map(person => person.name);
 // console.log(names);
 
-const ordersJSON = `
-    [
-        {
-            "id": 1,
-            "items": [
-                {
-                    "productId": 1,
-                    "quantity": 2
-                },
-                {
-                    "productId": 2,
-                    "quantity": 1
-                }
-            ]
-        },
-        {
-            "id": 2,
-            "items": [
-                {
-                    "productId": 3,
-                    "quantity": 3
-                }
-            ]
-        }
-    ]
-`;
+// const ordersJSON = `
+//     [
+//         {
+//             "id": 1,
+//             "items": [
+//                 {
+//                     "productId": 1,
+//                     "quantity": 2
+//                 },
+//                 {
+//                     "productId": 2,
+//                     "quantity": 1
+//                 }
+//             ]
+//         },
+//         {
+//             "id": 2,
+//             "items": [
+//                 {
+//                     "productId": 3,
+//                     "quantity": 3
+//                 }
+//             ]
+//         }
+//     ]
+// `;
+
+// const productsJSON = `
+//     [
+//         {
+//             "id": 1,
+//             "name": "iPhone 12",
+//             "price": 1200
+//         },
+//         {
+//             "id": 2,
+//             "name": "Samsung Galaxy S21",
+//             "price": 1000
+//         },
+//         {
+//             "id": 3,
+//             "name": "Google Pixel 5",
+//             "price": 900
+//         }
+//     ]
+// `;
+
+// function calculateOrderTotal(orderId) {
+//     const orders = JSON.parse(ordersJSON);
+//     const products = JSON.parse(productsJSON);
+//     const order = orders.find(or => or.id === orderId);
+//     if (!order) {
+//         return "Không tìm thấy đơn hàng.";
+//     }
+//     let total = 0;
+//     for (const item of order.items) {
+//         const product = products.find(pro => pro.id === item.productId);
+//         if (product) {
+//             total += product.price * item.quantity;
+//         }
+//     }
+//     return total;
+// }
+
+// console.log(calculateOrderTotal(1));
+// console.log(calculateOrderTotal(2));
+// console.log(calculateOrderTotal(3));
+
+// let productsJSON = `
+//     [
+//         {
+//             "id": 1,
+//             "name": "iPhone 12",
+//             "price": 1200
+//         },
+//         {
+//             "id": 2,
+//             "name": "Samsung Galaxy S21",
+//             "price": 1000
+//         },
+//         {
+//             "id": 3,
+//             "name": "Google Pixel 5",
+//             "price": 900
+//         }
+//     ]
+// `;
+
+// function deleteProduct(id) {
+//     let products = JSON.parse(productsJSON);
+//     products = products.filter(product => product.id !== id);
+//     productsJSON = JSON.stringify(products);
+//     return products;
+// }
+
+// console.log(deleteProduct(2));
 
 const productsJSON = `
     [
         {
             "id": 1,
             "name": "iPhone 12",
-            "price": 1200
+            "quantity": 10
         },
         {
             "id": 2,
             "name": "Samsung Galaxy S21",
-            "price": 1000
+            "quantity": 5
         },
         {
             "id": 3,
             "name": "Google Pixel 5",
-            "price": 900
+            "quantity": 8
         }
     ]
 `;
 
-function calculateOrderTotal(orderId) {
-    const orders = JSON.parse(ordersJSON);
+function calculateTotalQuantity() {
     const products = JSON.parse(productsJSON);
-    const order = orders.find(or => or.id === orderId);
-    if (!order) {
-        return "Không tìm thấy đơn hàng.";
-    }
     let total = 0;
-    for (const item of order.items) {
-        const product = products.find(pro => pro.id === item.productId);
-        if (product) {
-        total += product.price * item.quantity;
-        }
+    for (const product of products) {
+        total += product.quantity;
     }
     return total;
 }
 
-console.log(calculateOrderTotal(1));
-console.log(calculateOrderTotal(2));
-console.log(calculateOrderTotal(3));
+console.log(calculateTotalQuantity())
